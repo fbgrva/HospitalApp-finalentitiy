@@ -1,0 +1,39 @@
+﻿using HospitalApp.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace HospitalApp.DBContextHospital
+{
+    public class HospitalDbContext : DbContext
+    {
+       
+        public HospitalDbContext() { }
+
+       
+        public HospitalDbContext(DbContextOptions<HospitalDbContext> options) : base(options) { }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+           
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseSqlServer("Data Source=STHQ0128-04;Initial Catalog=hosbitalll;User ID=admin;Password=admin;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True");
+            }
+            base.OnConfiguring(optionsBuilder);
+        }
+
+        public DbSet<Patient> Patients { get; set; }
+        public DbSet<Doctor> Doctors { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<MedicalRecord> MedicalRecords { get; set; }
+        public DbSet<User> Users { get; set; }
+        public DbSet<Department> Departments { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+           
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(HospitalDbContext).Assembly);
+        }
+    }
+}
